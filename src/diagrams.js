@@ -157,47 +157,23 @@ export const DIAGRAMS = {
   trayecto: {
     id: 'trayecto', w: 900, h: 300, minw: 720,
     label: 'Arquitectura de Trayecto',
-    groups: [{ x: 16, y: 16, w: 450, h: 268, l: 'ESCRITORIO · ELECTRON' }],
+    groups: [{ x: 12, y: 16, w: 450, h: 268, l: 'ESCRITORIO · ELECTRON' }],
     nodes: [
-      { id: 'ui', x: 36, y: 52, w: 170, h: 58, t: 'Interfaz React', s: 'renderer aislado' },
-      { id: 'main', x: 266, y: 52, w: 180, h: 58, t: 'Proceso principal', s: 'Electron (Node)', k: 'core' },
-      { id: 'ia', x: 266, y: 190, w: 180, h: 70, t: 'Adaptadores de IA', s: 'Claude · Codex · agy · API' },
-      { id: 'mcp', x: 520, y: 196, w: 170, h: 58, t: 'Herramientas MCP', s: 'con permisos' },
-      { id: 'srv', x: 520, y: 52, w: 190, h: 58, t: 'Servidor', s: 'puertos y adaptadores', k: 'core' },
-      { id: 'db', x: 760, y: 52, w: 124, h: 58, t: 'MongoDB', s: '+ archivos', k: 'store' },
+      { id: 'ui', x: 28, y: 52, w: 150, h: 58, t: 'Interfaz React', s: 'renderer aislado' },
+      { id: 'main', x: 262, y: 52, w: 180, h: 58, t: 'Proceso principal', s: 'Electron (Node)', k: 'core' },
+      { id: 'ia', x: 262, y: 190, w: 180, h: 70, t: 'Adaptadores de IA', s: 'Claude · Codex · agy · API' },
+      { id: 'mcp', x: 552, y: 196, w: 170, h: 58, t: 'Herramientas MCP', s: 'con permisos' },
+      { id: 'srv', x: 552, y: 52, w: 190, h: 58, t: 'Servidor', s: 'puertos y adaptadores', k: 'core' },
+      { id: 'db', x: 782, y: 52, w: 108, h: 58, t: 'MongoDB', s: '+ archivos', k: 'store' },
     ],
     edges: [
-      { a: 'ui', b: 'main', l: 'IPC validado' }, { a: 'main', b: 'ia', via: 'v' }, { a: 'ia', b: 'mcp' },
-      { a: 'main', b: 'srv', l: 'HTTP + token' }, { a: 'mcp', b: 'srv', via: 'v' }, { a: 'srv', b: 'db' },
+      { a: 'ui', b: 'main', l: 'IPC validado', ly: 76 }, { a: 'main', b: 'ia', via: 'v' }, { a: 'ia', b: 'mcp' },
+      { a: 'main', b: 'srv', l: 'HTTP + token', ly: 76 }, { a: 'mcp', b: 'srv', via: 'v' }, { a: 'srv', b: 'db' },
     ],
   },
 
-  fintrack: {
-    id: 'fintrack', w: 900, h: 150, minw: 760,
-    label: 'Arquitectura de FinTrack',
-    nodes: [
-      { id: 'src', x: 10, y: 40, w: 132, h: 66, t: 'Fuentes', s: 'billeteras · bancos', k: 'ext' },
-      { id: 'con', x: 160, y: 40, w: 132, h: 66, t: 'Conectores', s: 'export · avisos' },
-      { id: 'eng', x: 310, y: 40, w: 132, h: 66, t: 'Motor', s: 'modelo Transacción', k: 'core' },
-      { id: 'an', x: 460, y: 40, w: 132, h: 66, t: 'Analítica + IA', s: 'categorías · alertas' },
-      { id: 'ag', x: 610, y: 40, w: 132, h: 66, t: 'Agente', s: 'intención → acción' },
-      { id: 'us', x: 760, y: 40, w: 130, h: 66, t: 'Usuario', s: 'app Android', k: 'ext' },
-    ],
-    edges: [{ a: 'src', b: 'con' }, { a: 'con', b: 'eng' }, { a: 'eng', b: 'an' }, { a: 'an', b: 'ag' }, { a: 'ag', b: 'us' }],
-  },
 
-  pucp: {
-    id: 'pucp', w: 900, h: 150, minw: 760,
-    label: 'Flujo del downscaling climático',
-    nodes: [
-      { id: 'gfs', x: 10, y: 40, w: 150, h: 66, t: 'GFS ~27 km', s: 'pronóstico global', k: 'ext' },
-      { id: 'm', x: 186, y: 40, w: 190, h: 66, t: 'Modelos', s: 'ConvNeXt-UNet · U-FNO …' },
-      { id: 'ens', x: 402, y: 40, w: 136, h: 66, t: 'Ensamble', s: '+ LightGBM · KRR', k: 'core' },
-      { id: 'wrf', x: 564, y: 40, w: 170, h: 66, t: 'Campos a 3 km', s: 'humedad · T · viento' },
-      { id: 'al', x: 760, y: 40, w: 130, h: 66, t: 'Alerta', s: 'de heladas', k: 'ext' },
-    ],
-    edges: [{ a: 'gfs', b: 'm' }, { a: 'm', b: 'ens' }, { a: 'ens', b: 'wrf' }, { a: 'wrf', b: 'al' }],
-  },
+
 
   pathglow: {
     id: 'pathglow', w: 900, h: 150, minw: 760,
