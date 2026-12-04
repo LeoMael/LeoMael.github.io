@@ -1,7 +1,7 @@
 // Genera public/assets/icons/tech.svg (sprite) y src/icons.js (nombre + color de marca) desde Simple Icons (CC0).
 import fs from 'node:fs';
 import * as si from 'simple-icons';
-const slugs = 'kotlin jetpackcompose android firebase sqlite rust tauri react typescript nodedotjs express mysql langchain qdrant python tensorflow keras mediapipe laravel postgresql podman docker pytorch kaggle jupyter go wails electron mongodb fastify javascript dotnet supabase nextdotjs php cplusplus openjdk springboot githubactions linux opencv claude gnubash latex vite tailwindcss arduino espressif hono bun redis socketdotio zod drizzle html5'.split(' ');
+const slugs = 'kotlin jetpackcompose android firebase sqlite rust tauri react typescript nodedotjs express mysql langchain qdrant python tensorflow keras mediapipe laravel postgresql podman docker pytorch kaggle jupyter go wails electron mongodb fastify javascript dotnet supabase nextdotjs php cplusplus openjdk springboot githubactions linux opencv claude gnubash latex vite tailwindcss arduino espressif hono bun redis socketdotio zod drizzle html5 nestjs prisma threedotjs fastapi vite bootstrap leaflet'.split(' ');
 const all = Object.values(si).filter(i => i && i.slug);
 const by = Object.fromEntries(all.map(i => [i.slug, i]));
 let sym = '', meta = {};

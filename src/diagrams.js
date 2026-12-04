@@ -212,6 +212,40 @@ export const DIAGRAMS = {
     edges: [{ a: 'src', b: 'py' }, { a: 'py', b: 'js' }, { a: 'js', b: 'tp' }, { a: 'tp', b: 'out' }],
   },
 
+  alquilaya: {
+    id: 'alquilaya', w: 900, h: 270, minw: 720,
+    label: 'Arquitectura de AlquilaYA!',
+    nodes: [
+      { id: 'est', x: 10, y: 34, w: 170, h: 62, t: 'Estudiante', s: 'busca, califica, reseña', k: 'ext' },
+      { id: 'arr', x: 10, y: 174, w: 170, h: 62, t: 'Arrendador', s: 'publica casas y cuartos', k: 'ext' },
+      { id: 'web', x: 250, y: 100, w: 190, h: 70, t: 'Sitio PHP', s: 'sesiones por rol · hash', k: 'core' },
+      { id: 'map', x: 510, y: 14, w: 200, h: 62, t: 'Búsqueda', s: 'filtros de precio · mapa' },
+      { id: 'det', x: 510, y: 104, w: 200, h: 62, t: 'Casa / cuarto', s: 'reseñas · calificación' },
+      { id: 'pan', x: 510, y: 194, w: 200, h: 62, t: 'Panel', s: 'alta y edición de anuncios' },
+      { id: 'db', x: 770, y: 104, w: 120, h: 62, t: 'MySQL', s: 'usuarios · anuncios', k: 'store' },
+    ],
+    edges: [
+      { a: 'est', b: 'web', via: 'h' }, { a: 'arr', b: 'web', via: 'h' },
+      { a: 'web', b: 'map', via: 'h' }, { a: 'web', b: 'det' }, { a: 'web', b: 'pan', via: 'h' },
+      { a: 'det', b: 'db' },
+    ],
+  },
+
+  kipu: {
+    id: 'kipu', w: 760, h: 270, minw: 720,
+    label: 'Arquitectura de KIPU',
+    nodes: [
+      { id: 'web', x: 10, y: 104, w: 190, h: 62, t: 'Web React 19', s: 'Vite · 3D con three-fiber' },
+      { id: 'api', x: 260, y: 100, w: 200, h: 70, t: 'API NestJS', s: 'JWT · WebSockets · Prisma', k: 'core' },
+      { id: 'pg', x: 530, y: 14, w: 210, h: 62, t: 'PostgreSQL', s: 'pgvector · búsqueda semántica', k: 'store' },
+      { id: 'llm', x: 530, y: 104, w: 210, h: 62, t: 'LLM', s: 'itinerarios según el clima', k: 'ext' },
+      { id: 'voz', x: 530, y: 194, w: 210, h: 62, t: 'Agente de voz', s: 'FastAPI · Whisper' },
+    ],
+    edges: [
+      { a: 'web', b: 'api', l: 'REST + WS' }, { a: 'api', b: 'pg', via: 'h' }, { a: 'api', b: 'llm' }, { a: 'api', b: 'voz', via: 'h' },
+    ],
+  },
+
   paperServer: {
     id: 'paperServer', w: 430, h: 250, minw: 360,
     label: 'Integración en el servidor',
