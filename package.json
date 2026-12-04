@@ -1,0 +1,21 @@
+{
+  "name": "portafolio-leo-mael",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "simple-icons": "^16.39.0",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@mediapipe/tasks-vision": "^1.3.0",
+    "three": "^0.187.0"
+  }
+}

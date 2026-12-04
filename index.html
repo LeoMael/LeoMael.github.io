@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leo Mael Chacca Charca · Ingeniería de software, arquitectura e IA</title>
+<meta name="description" content="Leo Mael Chacca Charca, estudiante de Ingeniería de Sistemas en la UNA Puno (Perú). Backend, arquitectura de software, cloud e IA. Autor de UKlass y de un modelo de agregación en el cliente para apps educativas.">
+<meta name="theme-color" content="#0a0b0d">
+<meta property="og:title" content="Leo Mael Chacca Charca">
+<meta property="og:description" content="Backend, arquitectura de software, cloud e IA. UKlass, SSHorus, PathGlow y un artículo sobre agregación en el cliente.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#inicio">L. M. Chacca<b>_</b></a>
+  <nav class="nav" aria-label="Navegación">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#uklass">UKlass</a>
+    <a href="#investigacion">Artículo</a>
+    <a href="#sshorus">SSHorus</a>
+    <a href="#demo-asl">Demo ASL</a>
+    <a href="#skills">Skills</a>
+    <a href="#logros">Logros</a>
+    <a href="#indice">Índice</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main id="inicio">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="Presentación">
+  <div class="h3" aria-hidden="true">
+    <div class="h3-stage"></div>
+    <div class="h3-labels"></div>
+  </div>
+
+  <div class="hero-copy">
+    <p class="kicker">Puno, Perú <span>//</span> Ingeniería de Sistemas, UNA Puno <span>//</span> 2022–2026</p>
+    <h1>Leo Mael<br>Chacca Charca</h1>
+    <p class="lede">Backend, arquitectura de software, cloud e IA aplicada. Construí <strong>UKlass</strong>, una app que une el aula virtual y la intranet de dos universidades públicas del Perú y que usan estudiantes reales; su arquitectura es el tema de mi artículo de investigación.</p>
+    <div class="cta">
+      <a class="btn" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
+      <a class="btn ghost" href="#uklass">Abrir UKlass</a>
+      <a class="lk" href="mailto:leochacca90@gmail.com">leochacca90@gmail.com</a>
+      <a class="lk" href="https://github.com/LeoMael" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="lk" href="https://www.linkedin.com/in/Leo-Mael" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <aside class="hud" aria-label="Figura 0">
+    <p class="hud-t"><b>FIG. 0</b> El modelo de mi tesis, en vivo</p>
+    <p class="hud-d">Un núcleo mínimo descubre servicios en tiempo de ejecución. Cada traza naranja es un evento que pasa por el contrato; si un servicio falla, el fallo queda en su proceso y el resto sigue. Arrastra para girar.</p>
+    <dl class="hud-s">
+      <div><dt>servicios activos</dt><dd data-h3s="services">10</dd></div>
+      <div><dt>eventos / s</dt><dd data-h3s="rate">0</dd></div>
+      <div><dt>fallos contenidos</dt><dd data-h3s="contained">0</dd></div>
+      <div class="z"><dt>cambios al núcleo</dt><dd>0</dd></div>
+    </dl>
+    <ul class="hud-log" data-h3="log"></ul>
+  </aside>
+
+  <dl class="hero-metrics">
+    <div><dt>IEEEXtreme 18</dt><dd>16.º <small>nacional · 1.º UNA Puno</small></dd></div>
+    <div><dt>NASA Space Apps</dt><dd>Top 10 <small>sede Moquegua</small></dd></div>
+    <div><dt>UKlass</dt><dd>2 <small>universidades integradas</small></dd></div>
+    <div><dt>Artículo IEEE</dt><dd>1 140 <small>ejecuciones evaluadas</small></dd></div>
+    <div><dt>Promoción</dt><dd>Décimo <small>superior · Pronabec</small></dd></div>
+  </dl>
+</section>
+
+<!-- ================= VISTA GENERAL (BENTO) ================= -->
+<section id="proyectos" class="overview" aria-label="Proyectos">
+  <div class="ov-head">
+    <h2>Trabajo seleccionado</h2>
+    <p>Abre cualquier bloque para ver arquitectura, capturas y demos. <span class="mono">Esc</span> cierra.</p>
+  </div>
+
+  <div class="bento">
+    <a class="tile t-uklass" href="#uklass">
+      <div class="tile-txt">
+        <p class="tag">01 · Proyecto principal · Android</p>
+        <h3><img src="assets/img/uklass/isotipo.png" alt="" width="48" height="43">UKlass</h3>
+        <p class="tile-d">Super app que integra el aula virtual y la intranet de la <b>UNA Puno</b> y la <b>UNAJ</b>. Agregación en el cliente, offline-first, avisos en tiempo real. En producción con usuarios reales.</p>
+        <ul class="kv">
+          <li><span>Arquitectura</span>Clean + MVVM</li>
+          <li><span>Integración</span>REST + JSoup</li>
+          <li><span>Datos</span>Room offline-first</li>
+          <li><span>Seguridad</span>AES-256 + biometría</li>
+        </ul>
+        <ul data-icons="kotlin,jetpackcompose,android,firebase,sqlite"></ul>
+        <span class="go">Ver arquitectura y capturas →</span>
+      </div>
+      <div class="tile-phones">
+        <figure class="device d-back"><img src="assets/img/uklass/horario.webp" alt="" width="760" height="1689" loading="lazy"></figure>
+        <figure class="device d-front"><img src="assets/img/uklass/dashboard.webp" alt="Pantalla de inicio de UKlass" width="760" height="1689"></figure>
+      </div>
+    </a>
+
+    <a class="tile t-paper" href="#investigacion">
+      <p class="tag">02 · Investigación · artículo IEEE, autor único</p>
+      <h3 class="h-sm">Modelo arquitectónico de agregación en el cliente para servicios independientes en apps móviles educativas</h3>
+      <dl class="nums">
+        <div><dt>líneas del núcleo modificadas al agregar un servicio</dt><dd>0</dd></div>
+        <div><dt>fallos inyectados contenidos</dt><dd>330</dd></div>
+        <div><dt>latencia por evento</dt><dd>2,4<small>ms</small></dd></div>
+      </dl>
+      <span class="go">Resumen, resultados y PDF →</span>
+    </a>
+
+    <a class="tile t-logros" href="#logros">
+      <p class="tag">Logros</p>
+      <ul class="wins">
+        <li><b>16.º</b><span>IEEEXtreme 18 · nacional<br>1.º de la UNA Puno</span></li>
+        <li><b>Top 10</b><span>NASA Space Apps<br>sede Moquegua</span></li>
+        <li><b>2.º</b><span>Concurso de proyectos<br>de ingeniería · AlquilaYA!</span></li>
+      </ul>
+      <span class="go">Competencias y hackatones →</span>
+    </a>
+
+    <a class="tile t-sshorus" href="#sshorus">
+      <div class="tile-txt">
+        <p class="tag">03 · Escritorio · Rust + Tauri</p>
+        <h3>SSHorus</h3>
+        <p class="tile-d">Cliente SSH/SFTP con el motor en Rust: terminal con tmux, explorador remoto, transferencias masivas reanudables, bóveda cifrada y un servidor MCP para agentes.</p>
+        <ul data-icons="rust,tauri,react,typescript"></ul>
+        <span class="go">Diagrama interactivo →</span>
+      </div>
+      <div class="tile-shot"><img src="assets/img/sshorus/ventana.webp" alt="Ventana de SSHorus" width="3200" height="1920" loading="lazy"></div>
+    </a>
+
+    <a class="tile t-asl" href="#demo-asl">
+      <p class="tag">04 · Demo en vivo · visión por computadora</p>
+      <h3>ASL en tu navegador</h3>
+      <svg class="hand" viewBox="0 0 200 200" aria-hidden="true">
+        <g class="bones"><path d="M100 186 L78 168 L64 146 L54 128 L46 112 M100 186 L86 118 L82 88 L80 70 L78 52 M100 186 L100 114 L100 82 L100 62 L100 42 M100 186 L114 118 L118 90 L120 72 L122 56 M100 186 L128 126 L136 104 L140 90 L146 76 M86 118 L100 114 L114 118 L128 126"/></g>
+        <g class="pts"><rect x="97" y="183" width="6" height="6"/><rect x="75" y="165" width="6" height="6"/><rect x="61" y="143" width="6" height="6"/><rect x="51" y="125" width="6" height="6"/><rect x="43" y="109" width="6" height="6"/><rect x="83" y="115" width="6" height="6"/><rect x="79" y="85" width="6" height="6"/><rect x="77" y="67" width="6" height="6"/><rect x="75" y="49" width="6" height="6"/><rect x="97" y="111" width="6" height="6"/><rect x="97" y="79" width="6" height="6"/><rect x="97" y="59" width="6" height="6"/><rect x="97" y="39" width="6" height="6"/><rect x="111" y="115" width="6" height="6"/><rect x="115" y="87" width="6" height="6"/><rect x="117" y="69" width="6" height="6"/><rect x="119" y="53" width="6" height="6"/><rect x="125" y="123" width="6" height="6"/><rect x="133" y="101" width="6" height="6"/><rect x="137" y="87" width="6" height="6"/><rect x="143" y="73" width="6" height="6"/></g>
+      </svg>
+      <p class="tile-d">MediaPipe extrae 21 puntos de la mano y la <b>misma red de la app Android</b> clasifica la letra, en JavaScript y sin enviar nada a ningún servidor.</p>
+      <span class="go">Activar la cámara →</span>
+    </a>
+
+    <a class="tile t-pathglow" href="#skills">
+      <p class="tag">05 · Skill de Claude Code · público</p>
+      <h3>PathGlow</h3>
+      <svg class="graph" viewBox="0 0 320 150" aria-hidden="true">
+        <g class="e"><path d="M20 75 L80 30 M20 75 L80 120 M80 30 L150 22 M80 30 L150 70 M80 120 L150 70 M80 120 L150 128 M150 22 L220 40 M150 70 L220 40 M150 70 L220 100 M150 128 L220 100 M220 40 L300 60 M220 100 L300 60 M220 100 L290 138"/></g>
+        <path class="route" d="M20 75 L80 120 L150 70 L220 40 L300 60"/>
+        <g class="n"><circle cx="20" cy="75" r="5"/><circle cx="80" cy="30" r="5"/><circle cx="80" cy="120" r="5"/><circle cx="150" cy="22" r="5"/><circle cx="150" cy="70" r="5"/><circle cx="150" cy="128" r="5"/><circle cx="220" cy="40" r="5"/><circle cx="220" cy="100" r="5"/><rect x="292" y="52" width="16" height="16"/><circle cx="290" cy="138" r="5" class="x"/></g>
+      </svg>
+      <p class="tile-d">Dibuja un proyecto como grafo y anima por dónde pasa cada petición, hasta la base de datos o el paso donde se rechaza.</p>
+      <span class="go">Demo en vivo →</span>
+    </a>
+
+    <a class="tile t-skills" href="#skills">
+      <p class="tag">Skills de Claude Code que hice</p>
+      <pre class="term"><span class="p">$</span> ls ~/.claude/skills
+pathglow/
+diagrama-arquitectura/
+aws-architecture-diagram/
+
+<span class="p">$</span> claude
+<span class="k">&gt;</span> /pathglow recorrido del login
+<span class="c">  grafo listo → un solo HTML</span></pre>
+      <span class="go">Ver las tres →</span>
+    </a>
+
+    <a class="tile t-avp" href="#aula-virtual">
+      <div class="tile-txt">
+        <p class="tag">06 · Web · RAG multi-tenant</p>
+        <h3>Aula Virtual+</h3>
+        <p class="tile-d">Aula virtual sobre el sistema oficial de la UNA Puno con un asistente que responde a partir de los PDF de cada curso.</p>
+        <ul data-icons="nodedotjs,react,mysql,langchain,qdrant"></ul>
+      </div>
+      <figure class="device d-mini"><img src="assets/img/avp/chat-ia.webp" alt="" width="720" height="1600" loading="lazy"></figure>
+    </a>
+
+    <a class="tile t-sm" href="#copysse">
+      <p class="tag">07 · Go · privado</p>
+      <h3>copysse</h3>
+      <p class="tile-d">Migra sesiones, inicios de sesión y cuentas de Claude Code, Codex, OpenCode y agy entre equipos, sin nube.</p>
+      <ul data-icons="go,wails"></ul>
+    </a>
+    <a class="tile t-sm" href="#trayecto">
+      <p class="tag">08 · Escritorio · privado</p>
+      <h3>Trayecto</h3>
+      <p class="tile-d">Memoria profesional compartida entre varias IA. Electron, MCP y un servidor de puertos y adaptadores.</p>
+      <ul data-icons="electron,typescript,mongodb"></ul>
+    </a>
+    <a class="tile t-sm" href="#fintrack">
+      <p class="tag">09 · Hackathon FLIT</p>
+      <h3>FinTrack</h3>
+      <p class="tile-d">Plataforma financiera con IA y arquitectura agéntica: conectores, un modelo único de transacción y un agente.</p>
+      <ul data-icons="kotlin,jetpackcompose,android"></ul>
+    </a>
+    <a class="tile t-sm" href="#downscaling">
+      <p class="tag">10 · Hackathon IA PUCP 2026</p>
+      <h3>Downscaling climático</h3>
+      <p class="tile-d">GFS ~27 km a 3 km en la Cordillera Blanca con ensambles de redes, y una alerta de heladas.</p>
+      <ul data-icons="python,pytorch,kaggle"></ul>
+    </a>
+
+    <a class="tile t-idx" href="#indice">
+      <p class="tag">Índice completo · 20 proyectos</p>
+      <p class="idx-list">UKlass · SSHorus · Aula Virtual+ · Central Auth U · carwash-go · AlquilaYA! · Foro Hub · PathGlow · copysse · Trayecto · vitae · Subtítulos en vivo · ram-guard · ASL Translator · Control por gestos · Downscaling · Simuladores IQ · Simuladores SO · Integración numérica · IoT ESP32</p>
+      <span class="go">Ver todos →</span>
+    </a>
+    <a class="tile t-form" href="#formacion">
+      <p class="tag">Formación y certificaciones</p>
+      <ul class="lines">
+        <li>Ingeniería de Sistemas · UNA Puno · décimo superior</li>
+        <li>Oracle Cloud Infrastructure 2025 Foundations Associate</li>
+        <li>AWS Architect 1 · PIT 2026, UNI</li>
+        <li>ONE G8 Back End · Inglés B2</li>
+      </ul>
+      <span class="go">Stack completo →</span>
+    </a>
+    <div class="tile t-stack">
+      <p class="tag">Stack</p>
+      <ul data-icons="openjdk,springboot,dotnet,nodedotjs,rust,go,postgresql,mysql,supabase,qdrant,langchain,pytorch,tensorflow,mediapipe,kotlin,react,nextdotjs,tauri,docker,podman,linux,githubactions,firebase,typescript" class="stack-icons"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto" class="contact">
+  <p class="kicker">Busco construir con gente que lleve software a producción.</p>
+  <a class="mail" href="mailto:leochacca90@gmail.com">leochacca90@gmail.com</a>
+  <div class="cta">
+    <a class="lk" href="https://github.com/LeoMael" target="_blank" rel="noopener">github.com/LeoMael ↗</a>
+    <a class="lk" href="https://github.com/Leo-Mael" target="_blank" rel="noopener">github.com/Leo-Mael ↗</a>
+    <a class="lk" href="https://www.linkedin.com/in/Leo-Mael" target="_blank" rel="noopener">linkedin.com/in/Leo-Mael ↗</a>
+    <a class="lk" href="assets/paper/chacca-2026-agregacion-en-el-cliente.pdf" download>Artículo (PDF) ↓</a>
+  </div>
+  <footer class="foot">
+    <span>© <span data-year>2026</span> Leo Mael Chacca Charca · Puno, Perú</span>
+    <span>Sitio estático · Vite + Three.js · sin rastreadores ni cookies · iconos de Simple Icons (CC0)</span>
+  </footer>
+</section>
+
+</main>
+
+<!-- ================= PANELES DE DETALLE ================= -->
+<div class="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <div class="panel-bar">
+      <span class="panel-crumb mono" id="panel-title"></span>
+      <div class="panel-nav">
+        <a class="pn prev" href="#">← <span></span></a>
+        <a class="pn next" href="#"><span></span> →</a>
+        <button class="close" type="button" data-close aria-label="Cerrar">Cerrar <kbd>Esc</kbd></button>
+      </div>
+    </div>
+    <div class="panel-body">
+
+<!-- UKLASS -->
+<article class="pv" data-route="uklass" data-crumb="01 / UKlass">
+  <header class="pv-h">
+    <h2><img src="assets/img/uklass/isotipo.png" alt="" width="64" height="57">UKlass</h2>
+    <p class="status">En producción con usuarios reales · v1.1.0 · Android · desde 09/2025</p>
+  </header>
+  <div class="cols">
+    <div class="c-7">
+      <p class="big">En la UNA Puno y en la UNAJ, el aula virtual y la intranet de notas son sistemas separados, cada uno con su propio inicio de sesión. <em>UKlass los junta en una sola app</em>: el estudiante entra una vez y ve cursos, tareas, notas y horario, también sin conexión.</p>
+      <div class="prose">
+        <p>No hay un servidor central que mantener: la app <strong>agrega los datos en el cliente</strong>. Cada sistema institucional se consume por su API REST o, si no la tiene, se estructura a partir del HTML con JSoup, con la sesión y las cookies que maneja la propia app. Para una universidad pública que no puede sostener otra infraestructura, ese es el punto.</p>
+        <p>Los avisos llegan en tiempo real por carrera y sede desde un panel web de administración, y Crashlytics registra en producción los errores de red y de parseo HTML, que es donde se rompe una integración con portales que cambian sin avisar.</p>
+      </div>
+      <div class="cta">
+        <a class="btn" href="https://uklass.vercel.app" target="_blank" rel="noopener">uklass.vercel.app ↗</a>
+        <a class="lk" href="https://github.com/LeoMael/uklass-android" target="_blank" rel="noopener">Repositorio y documentación ↗</a>
+      </div>
+    </div>
+    <div class="c-5">
+      <dl class="spec">
+        <div><dt>Plataforma</dt><dd>Android · Kotlin · Jetpack Compose + Material 3</dd></div>
+        <div><dt>Arquitectura</dt><dd>Clean Architecture + MVVM, flujo unidireccional con StateFlow, inyección con Hilt</dd></div>
+        <div><dt>Integración</dt><dd>Agregación en el cliente: Retrofit/OkHttp para API REST y JSoup para portales sin API</dd></div>
+        <div><dt>Datos</dt><dd>Offline-first con Room (migraciones versionadas) y WorkManager para sincronizar</dd></div>
+        <div><dt>Seguridad</dt><dd>Credenciales cifradas con AES-256 (security-crypto) y bloqueo biométrico</dd></div>
+        <div><dt>Tiempo real</dt><dd>Firestore con <code>callbackFlow</code>, avisos segmentados y modo de prueba</dd></div>
+        <div><dt>Operación</dt><dd>Crashlytics y Analytics; panel web para publicar avisos</dd></div>
+      </dl>
+      <ul data-tech="kotlin,jetpackcompose,android,firebase,sqlite,Room,JSoup,Hilt"></ul>
+    </div>
+  </div>
+  <div class="gallery">
+    <figure class="device"><img src="assets/img/uklass/dashboard.webp" alt="Inicio de UKlass: cursos, pendientes y apuntes" width="760" height="1689" loading="lazy"><figcaption><b>01</b> Inicio</figcaption></figure>
+    <figure class="device"><img src="assets/img/uklass/horario.webp" alt="Horario semanal" width="760" height="1689" loading="lazy"><figcaption><b>02</b> Horario, sin conexión</figcaption></figure>
+    <figure class="device"><img src="assets/img/uklass/agenda_tareas.webp" alt="Agenda de tareas del aula virtual" width="760" height="1689" loading="lazy"><figcaption><b>03</b> Agenda de tareas</figcaption></figure>
+    <figure class="device"><img src="assets/img/uklass/notificaciones.webp" alt="Alertas de tareas" width="760" height="1689" loading="lazy"><figcaption><b>04</b> Alertas con anticipación</figcaption></figure>
+    <figure class="device"><img src="assets/img/uklass/apuntes.webp" alt="Apuntes por curso" width="760" height="1689" loading="lazy"><figcaption><b>05</b> Apuntes por curso</figcaption></figure>
+  </div>
+  <figure class="figure">
+    <div class="frame" data-diagram="uklass"></div>
+    <figcaption><span><b class="fig">Fig. 1</b> Arquitectura de UKlass. La capa de datos es la única que sabe de dónde viene cada dato.</span><span class="hint"><span class="on-hover">Pasa el cursor por un bloque para ver sus conexiones</span><span class="on-touch">Desliza el diagrama para verlo completo</span></span></figcaption>
+  </figure>
+</article>
+
+<!-- INVESTIGACIÓN -->
+<article class="pv" data-route="investigacion" data-crumb="02 / Investigación">
+  <header class="pv-h">
+    <h2 class="h-paper">Modelo arquitectónico de agregación en el cliente para la integración extensible de servicios independientes en aplicaciones móviles educativas</h2>
+    <p class="status">Artículo en formato IEEE · autor único · base de mi tesis · manuscrito 2026 · <a class="lk" href="https://orcid.org/0009-0003-5411-7482" target="_blank" rel="noopener">ORCID 0009-0003-5411-7482</a></p>
+  </header>
+  <div class="cols">
+    <div class="c-8">
+      <div class="abstract">
+        <p>Las universidades públicas del Perú ofrecen sus servicios digitales en sistemas separados, y las propuestas para la educación superior los integran en el servidor, con una infraestructura central difícil de sostener. El artículo propone lo contrario: un <strong>núcleo mínimo en el dispositivo</strong> que descubre los servicios en tiempo de ejecución, donde cada servicio es una aplicación Android independiente, aislada por el sistema operativo.</p>
+        <p>La integración se rige por un <strong>contrato común abierto</strong>, sin bibliotecas compartidas, con el que el núcleo media la identidad y los datos del estudiante por ámbitos y con consentimiento. Se evaluó con un diseño de preprueba y posprueba frente a la integración convencional por módulos, en tres servicios (dos institucionales y uno de terceros simulado), con 570 ejecuciones válidas por configuración.</p>
+      </div>
+    </div>
+    <div class="c-4">
+      <div class="paper-card">
+        <img src="assets/paper/pagina-1.webp" alt="Primera página del artículo" width="1100" height="1424" loading="lazy">
+        <div>
+          <p class="mono small">13 páginas · PDF · 0,8 MB</p>
+          <a class="btn" href="assets/paper/chacca-2026-agregacion-en-el-cliente.pdf" download>Descargar PDF ↓</a>
+          <p class="small muted">Prototipo: núcleo de 1 634 líneas de Kotlin con 91 pruebas automáticas; servicios de Biblioteca, Calendario académico y AlquilaYa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="figpair figure">
+    <figure><div class="frame" data-diagram="paperServer"></div><figcaption><span><b class="fig">Fig. 2a</b> Integración en el servidor: el enfoque habitual.</span></figcaption></figure>
+    <figure><div class="frame" data-diagram="paperClient"></div><figcaption><span><b class="fig">Fig. 2b</b> Agregación en el cliente: la propuesta. En discontinua, el contrato.</span></figcaption></figure>
+  </div>
+  <div class="cols figure">
+    <div class="c-7">
+      <table class="results">
+        <caption>Resultados · modelo frente a línea base modular</caption>
+        <thead><tr><th>Indicador</th><th>Modelo</th><th>Línea base</th></tr></thead>
+        <tbody>
+          <tr><td>Líneas del núcleo modificadas al incorporar o retirar un servicio</td><td class="n win">0</td><td class="n">10–41 + recompilar</td></tr>
+          <tr><td>Eventos entre servicios que pasaron por el contrato</td><td class="n win">30 de 30</td><td class="n">—</td></tr>
+          <tr><td>Ejecuciones con fallo inyectado en un servicio</td><td class="n win">330: núcleo y demás servicios siguen</td><td class="n">una excepción detiene la app</td></tr>
+          <tr><td>Latencia por evento</td><td class="n">2,4 ms</td><td class="n">0,5 ms</td></tr>
+          <tr><td>Memoria en reposo</td><td class="n">196 MB</td><td class="n">68 MB</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">El modelo hace posible la integración extensible a un costo, y el artículo lo reporta: más memoria y latencia del orden de milisegundos. Un escenario complementario llega a 50 servicios en cuatro perfiles de memoria.</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="c-5">
+      <p class="prose">Se aceptaron las tres hipótesis específicas y la general. Con decenas de servicios, el límite práctico no lo puso la memoria del dispositivo, sino el tiempo para iniciarlos a la vez dentro del plazo del contrato.</p>
+      <p class="prose">UKlass es la versión en producción de esta idea; el artículo la formaliza, la mide y declara sus límites.</p>
+    </div>
+  </div>
+  <ol class="elements figure">
+    <li><b>E1</b><h4>Núcleo</h4><p>Coordina a los demás elementos y no contiene lógica de ningún servicio.</p></li>
+    <li><b>E2</b><h4>Contrato común</h4><p>Especifica qué declara un servicio, cómo interactúa, qué ámbitos puede pedir, qué eventos maneja y qué errores reporta.</p></li>
+    <li><b>E3</b><h4>Registro y descubrimiento</h4><p>Encuentra en tiempo de ejecución los servicios instalados, valida sus manifiestos y comprueba su aprobación.</p></li>
+    <li><b>E4</b><h4>Ciclo de vida y aislamiento</h4><p>Enlaza cada servicio, detecta su terminación y contiene sus fallos.</p></li>
+    <li><b>E5</b><h4>Bróker de capacidades</h4><p>Única vía para obtener la identidad y los datos del estudiante, por ámbitos y con consentimiento.</p></li>
+    <li><b>E6</b><h4>Bus de eventos</h4><p>Entrega a cada servicio los eventos que declaró, sin que los servicios se conozcan entre sí.</p></li>
+  </ol>
+</article>
+
+<!-- SSHORUS -->
+<article class="pv" data-route="sshorus" data-crumb="03 / SSHorus">
+  <header class="pv-h">
+    <h2>SSHorus</h2>
+    <p class="status">Escritorio · Linux y Windows · 1.0.0-beta.8 · <a class="lk" href="https://github.com/LeoMael/SSHorus" target="_blank" rel="noopener">github.com/LeoMael/SSHorus ↗</a></p>
+  </header>
+  <div class="cols">
+    <div class="c-5">
+      <p class="big">Un cliente SSH/SFTP de escritorio con el motor en <em>Rust</em>: terminal, explorador remoto y transferencias masivas en una sola ventana.</p>
+      <ul data-tech="rust,tauri,react,typescript,russh,xterm.js,tmux"></ul>
+    </div>
+    <div class="c-7">
+      <ol class="facts">
+        <li><span><strong>Solo el motor en Rust toca la red y el disco.</strong> La interfaz (React en el webview del sistema) pide todo por IPC de Tauri.</span></li>
+        <li><span><strong>Una conexión SSH por servidor</strong> con canales separados para terminal (PTY + tmux), SFTP, exec y túneles.</span></li>
+        <li><span><strong>Transferencias masivas en paralelo</strong> con pausa, reanudación y reconexión automática.</span></li>
+        <li><span><strong>Secretos en el llavero del sistema</strong> o en una bóveda cifrada (AES-256-GCM + Argon2id) con PIN; 2FA.</span></li>
+        <li><span><strong>Servidor MCP local</strong> para que Claude Code o Codex ejecuten acciones con aprobación del usuario y registro de auditoría.</span></li>
+        <li><span><strong>Regla del repositorio:</strong> ningún archivo de producción pasa de 500 líneas; lo verifica <code>npm run check:lines</code>.</span></li>
+      </ol>
+    </div>
+  </div>
+  <figure class="figure">
+    <div class="shot"><img src="assets/img/sshorus/ventana.webp" alt="Ventana de SSHorus con explorador remoto, editor y terminal, anotada" width="3200" height="1920" loading="lazy"></div>
+    <figcaption><span><b class="fig">Fig. 3</b> La ventana de SSHorus, anotada (datos de ejemplo).</span></figcaption>
+  </figure>
+  <figure class="figure">
+    <div class="embed" data-embed="assets/demos/sshorus-arquitectura.html" data-title="Diagrama de arquitectura interactivo de SSHorus">
+      <img class="poster" src="assets/img/sshorus/mapa-general.webp" alt="" loading="lazy">
+      <div class="embed-cta"><button class="btn" type="button">Abrir el diagrama interactivo</button><small>Zonas, flujos numerados y un recorrido animado por escenarios · 120 KB</small></div>
+    </div>
+    <figcaption><span><b class="fig">Fig. 4</b> Arquitectura de SSHorus, generada con mi skill <code>diagrama-arquitectura</code>.</span><a class="hint lk" href="assets/demos/sshorus-arquitectura.html" target="_blank" rel="noopener">Pantalla completa ↗</a></figcaption>
+  </figure>
+</article>
+
+<!-- DEMO ASL -->
+<article class="pv" data-route="demo-asl" data-crumb="04 / Demo ASL">
+  <header class="pv-h">
+    <h2>ASL Translator, en tu navegador</h2>
+    <p class="status">Visión por computadora · todo corre en local · <a class="lk" href="https://github.com/LeoMael/ASL-translator-android" target="_blank" rel="noopener">Android ↗</a> · <a class="lk" href="https://github.com/LeoMael/ASL-translator-Free" target="_blank" rel="noopener">Python ↗</a></p>
+  </header>
+  <div class="asl">
+    <div class="asl-view">
+      <video playsinline muted></video>
+      <canvas></canvas>
+      <div class="asl-idle">
+        <p>Activa la cámara y muestra una letra con la mano (prueba A, B, L, V o Y). Mantenla quieta un momento para escribirla. Ningún cuadro sale de tu equipo.</p>
+        <button class="btn" type="button" data-asl="start">Activar cámara</button>
+      </div>
+    </div>
+    <div class="asl-side">
+      <div><div class="lbl">Letra</div><div class="asl-letter" data-asl="letter">·</div></div>
+      <div><div class="lbl">Confianza</div><div class="asl-conf" data-asl="conf" data-v="—"></div><ul class="asl-top" data-asl="top"></ul></div>
+      <div><div class="lbl">Texto</div><div class="asl-text" data-asl="text">▍</div></div>
+      <div class="asl-ctl"><button type="button" data-asl="clear">Borrar texto</button><button type="button" data-asl="stop">Apagar cámara</button></div>
+    </div>
+    <div class="asl-status"><span data-asl="status">La demo descarga ~23 MB (MediaPipe + modelo) solo si la activas.</span><span data-asl="fps"></span></div>
+  </div>
+  <div class="cols figure">
+    <div class="c-6"><p class="big">Aquí corre <em>la misma red</em> que va dentro de la app Android, con los mismos pesos, ejecutada en JavaScript puro.</p><ul data-tech="kotlin,mediapipe,tensorflow,keras,python"></ul></div>
+    <div class="c-6">
+      <dl class="spec">
+        <div><dt>Entrada</dt><dd>21 puntos 3D de la mano (MediaPipe), relativos a la muñeca: 63 valores</dd></div>
+        <div><dt>Red</dt><dd>Densa 256 · 256 · 256 · 128 → 28 clases (A–Z, espacio, borrar); pesos int8, ~200 KB</dd></div>
+        <div><dt>Datos</dt><dd>3 300 muestras propias, capturadas con mi herramienta de recolección</dd></div>
+        <div><dt>Android</dt><dd>LiteRT, 100 % offline, sin permiso de internet</dd></div>
+      </dl>
+    </div>
+  </div>
+</article>
+
+<!-- SKILLS -->
+<article class="pv" data-route="skills" data-crumb="05 / Skills de Claude Code">
+  <header class="pv-h">
+    <h2>Skills para Claude Code</h2>
+    <p class="status">Herramientas que hice para trabajar con agentes de código</p>
+  </header>
+  <div class="skills">
+    <div class="skill">
+      <span class="idx">S1</span>
+      <div><h3>PathGlow <code>público · MIT</code></h3>
+      <p>Dibuja un proyecto como grafo (cada punto es un archivo, cada círculo una carpeta, cada cilindro una base de datos) y anima, numerado, por dónde pasa una petición: qué funciones recorre, qué hace en la base de datos y en qué paso se rechaza. 2D y 3D, en un solo HTML que funciona sin internet.</p>
+      <div class="cta"><a class="lk" href="https://github.com/LeoMael/PathGlow" target="_blank" rel="noopener">github.com/LeoMael/PathGlow ↗</a><ul data-tech="python,javascript,Universal Ctags"></ul></div></div>
+    </div>
+    <div class="skill">
+      <span class="idx">S2</span>
+      <div><h3>diagrama-arquitectura <code>uso personal</code></h3>
+      <p>Genera un diagrama de arquitectura interactivo en un solo HTML: zonas, fichas por tipo, flechas numeradas, un panel «en palabras simples» y un recorrido animado por escenarios. Se actualiza cuando cambian los módulos. Sus resultados: los diagramas de <a class="lk" href="#sshorus">SSHorus</a>, <a class="lk" href="#copysse">copysse</a> y vitae.</p></div>
+    </div>
+    <div class="skill">
+      <span class="idx">S3</span>
+      <div><h3>aws-architecture-diagram <code>uso personal</code></h3>
+      <p>Diagramas de arquitectura con el estilo de referencia de AWS, en SVG 16:9 autocontenido y PNG de alta resolución: despliegue, Clean/hexagonal, MVVM. Pensados para presentaciones.</p></div>
+    </div>
+  </div>
+  <figure class="figure">
+    <div class="embed" data-embed="assets/demos/pathglow-demo.html" data-title="Demo de PathGlow">
+      <div class="embed-cta"><button class="btn" type="button">Cargar la demo de PathGlow</button><small>Proyecto de ejemplo con base de datos (datos inventados) · 111 KB · prueba el modo 3D y «Probar»</small></div>
+    </div>
+    <figcaption><span><b class="fig">Fig. 5</b> PathGlow en vivo. Elige un recorrido y mira cómo avanza archivo por archivo.</span><a class="hint lk" href="assets/demos/pathglow-demo.html" target="_blank" rel="noopener">Pantalla completa ↗</a></figcaption>
+  </figure>
+  <figure class="figure">
+    <div class="frame" data-diagram="pathglow"></div>
+    <figcaption><span><b class="fig">Fig. 6</b> Cómo funciona: análisis estático en Python, grafo en JSON y una plantilla que lo vuelve un HTML autocontenido.</span></figcaption>
+  </figure>
+</article>
+
+<!-- AULA VIRTUAL+ -->
+<article class="pv" data-route="aula-virtual" data-crumb="06 / Aula Virtual+">
+  <header class="pv-h">
+    <h2>Aula Virtual+</h2>
+    <p class="status">Web · intranet y aula virtual con IA · <a class="lk" href="https://github.com/LeoMael/aula-virtual-plus" target="_blank" rel="noopener">Documentación técnica ↗</a></p>
+  </header>
+  <div class="cols">
+    <div class="c-7 prose">
+      <p class="big">Una interfaz nueva sobre el aula virtual oficial de la UNA Puno, con un <em>asistente RAG</em> que responde a partir de los PDF de cada curso.</p>
+      <p>Inicia sesión contra el sistema real y muestra cursos, tareas pendientes, notas y marcadores. Encima añade el asistente y un generador de tareas con salida en PDF.</p>
+      <p>Los materiales se trocean, se vectorizan y se guardan en Qdrant con <strong>aislamiento por estudiante</strong> (multi-tenant): cada consulta solo recupera el contexto de quien pregunta.</p>
+      <ul data-tech="nodedotjs,express,react,mysql,langchain,qdrant,tailwindcss"></ul>
+    </div>
+    <div class="c-5 duo">
+      <figure class="device"><img src="assets/img/avp/chat-ia.webp" alt="Chat con el asistente de IA en el móvil" width="720" height="1600" loading="lazy"><figcaption>Asistente en el móvil</figcaption></figure>
+      <figure class="plain"><img src="assets/img/avp/tarea-ia.webp" alt="Formulario para generar una tarea con IA" width="576" height="895" loading="lazy"><figcaption>Generar tarea con IA</figcaption></figure>
+    </div>
+  </div>
+  <figure class="figure"><div class="frame" data-diagram="avp"></div><figcaption><span><b class="fig">Fig. 7</b> La API orquesta la sesión con el aula oficial, MySQL y el flujo RAG.</span></figcaption></figure>
+</article>
+
+<!-- COPYSSE -->
+<article class="pv" data-route="copysse" data-crumb="07 / copysse">
+  <header class="pv-h">
+    <h2>copysse</h2>
+    <p class="status">CLI + escritorio · Go + Wails · <span class="private">Código privado</span></p>
+  </header>
+  <div class="cols">
+    <div class="c-7"><p class="big">Lleva de una computadora a otra las <em>sesiones, inicios de sesión, cuentas y extensiones</em> de Claude Code, Codex, OpenCode y agy, por archivo o por SSH y sin pasar por ninguna nube.</p></div>
+    <div class="c-5"><p class="prose">Es la herramienta que uso para cambiar de equipo sin perder el contexto de los agentes.</p><ul data-tech="go,wails,gnubash"></ul></div>
+  </div>
+  <figure class="figure">
+    <div class="embed" data-embed="assets/demos/copysse-arquitectura.html" data-title="Diagrama de arquitectura de copysse">
+      <div class="embed-cta"><button class="btn" type="button">Abrir el diagrama interactivo</button><small>Generado con la skill diagrama-arquitectura · 197 KB</small></div>
+    </div>
+    <figcaption><span><b class="fig">Fig. 8</b> Arquitectura de copysse.</span><a class="hint lk" href="assets/demos/copysse-arquitectura.html" target="_blank" rel="noopener">Pantalla completa ↗</a></figcaption>
+  </figure>
+</article>
+
+<!-- TRAYECTO -->
+<article class="pv" data-route="trayecto" data-crumb="08 / Trayecto">
+  <header class="pv-h">
+    <h2>Trayecto</h2>
+    <p class="status">Escritorio · en desarrollo · <span class="private">Código privado</span></p>
+  </header>
+  <div class="cols">
+    <div class="c-7 prose">
+      <p class="big">Una memoria profesional compartida entre varias IA: chats, CV y postulaciones que <em>no dependen del asistente</em> que uses.</p>
+      <p>La interfaz habla con el proceso principal por IPC validado; los agentes (Claude, Codex, agy o una API) usan herramientas MCP con permisos, y el servidor es un <strong>monolito modular de puertos y adaptadores</strong>. Reglas que el propio repositorio verifica: ningún archivo pasa de 150 líneas ni ninguna función de 40.</p>
+    </div>
+    <div class="c-5 prose">
+      <ul data-tech="electron,react,typescript,nodedotjs,mongodb,zod,podman"></ul>
+      <p class="small muted" style="margin-top:20px">Su predecesor, <strong>vitae</strong> (Fastify, PostgreSQL + Drizzle, LaTeX con Tectonic), tiene su propio <a class="lk" href="assets/demos/vitae-arquitectura.html" target="_blank" rel="noopener">diagrama interactivo ↗</a>.</p>
+    </div>
+  </div>
+  <figure class="figure"><div class="frame" data-diagram="trayecto"></div><figcaption><span><b class="fig">Fig. 9</b> Escritorio, agentes y servidor separados por contratos.</span></figcaption></figure>
+</article>
+
+<!-- FINTRACK -->
+<article class="pv" data-route="fintrack" data-crumb="09 / FinTrack">
+  <header class="pv-h">
+    <h2>FinTrack</h2>
+    <p class="status">Hackathon FLIT · equipo QUIPU · <span class="private">Código privado</span></p>
+  </header>
+  <div class="cols">
+    <div class="c-7"><p class="big">Plataforma financiera con IA para personas y pequeños negocios en Perú. Une billeteras y bancos mediante conectores en un <em>único modelo de transacción</em>; encima van la analítica y un agente que convierte intenciones en acciones.</p></div>
+    <div class="c-5"><p class="prose">El prototipo es una app Android nativa con paquetes separados para agente, analítica, conectores, datos e interfaz.</p><ul data-tech="kotlin,jetpackcompose,android,Room"></ul></div>
+  </div>
+  <figure class="figure"><div class="frame" data-diagram="fintrack"></div><figcaption><span><b class="fig">Fig. 10</b> Arquitectura agéntica de FinTrack, de las fuentes al usuario.</span></figcaption></figure>
+</article>
+
+<!-- DOWNSCALING -->
+<article class="pv" data-route="downscaling" data-crumb="10 / Downscaling climático">
+  <header class="pv-h">
+    <h2>Downscaling climático</h2>
+    <p class="status">Hackathon IA PUCP 2026 · equipo AlpaCoin · competencia en Kaggle · <a class="lk" href="https://github.com/LeoMael/Hackathon-IA-PUCP-2026" target="_blank" rel="noopener">Repositorio ↗</a></p>
+  </header>
+  <div class="cols">
+    <div class="c-7"><p class="big">Modelos que llevan el pronóstico global GFS (~27 km) a la resolución de WRF (3 km) en la Cordillera Blanca: humedad, temperatura y viento, y con eso una <em>alerta de heladas</em> que toma el GFS del día.</p></div>
+    <div class="c-5"><p class="prose">Probamos ConvNeXt-UNet, BiGRU + ConvNeXt, U-FNO, Kernel Ridge y LightGBM, y los combinamos en ensambles.</p><ul data-tech="python,pytorch,jupyter,kaggle,LightGBM"></ul></div>
+  </div>
+  <figure class="figure"><div class="frame" data-diagram="pucp"></div><figcaption><span><b class="fig">Fig. 11</b> Del pronóstico global a la alerta local.</span></figcaption></figure>
+</article>
+
+<!-- LOGROS -->
+<article class="pv" data-route="logros" data-crumb="Logros y competencias">
+  <header class="pv-h"><h2>Logros y competencias</h2><p class="status">Programación competitiva, hackatones y datos</p></header>
+  <ul class="log">
+    <li><span class="res hi">16.º nacional</span><div><h4>IEEEXtreme 18</h4><span class="when">Programación competitiva · 24 h</span></div><p>1.º de la UNA Puno.</p></li>
+    <li><span class="res hi">Top 10</span><div><h4>NASA Space Apps Challenge</h4><span class="when">Sede Moquegua · 48 h</span></div><p>Coordiné la arquitectura técnica de un equipo multidisciplinario y lideré el prototipo.</p></li>
+    <li><span class="res hi">2.º puesto</span><div><h4>Concurso de proyectos de ingeniería</h4><span class="when">AlquilaYA!</span></div><p>Marketplace de alquileres para estudiantes migrantes en Puno.</p></li>
+    <li><span class="res">Participante</span><div><h4>Hackathon IA PUCP 2026</h4><span class="when">Kaggle · equipo AlpaCoin</span></div><p>Downscaling climático para la Cordillera Blanca y alerta de heladas.</p></li>
+    <li><span class="res">Participante</span><div><h4>Hackathon FLIT</h4><span class="when">Equipo QUIPU</span></div><p>FinTrack: plataforma financiera con IA y arquitectura agéntica.</p></li>
+    <li><span class="res">Participante</span><div><h4>Huawei Seeds for the Future 2026</h4><span class="when">Programa internacional</span></div><p>Redes móviles, ciberseguridad e IA; armé un sistema de subtítulos en vivo para las clases.</p></li>
+    <li><span class="res">Participante</span><div><h4>Hackathon FuturX</h4><span class="when">Lupia</span></div><p>Copiloto con IA para que las MYPE vendan al Estado.</p></li>
+    <li><span class="res">Participante</span><div><h4>Hackathon TransformaGob 2026</h4><span class="when">Gobierno digital</span></div><p>Portal ciudadano de atención y seguimiento de trámites.</p></li>
+    <li><span class="res">Participante</span><div><h4>Datathon 2026 Arequipa</h4><span class="when">Datos de SUNASS</span></div><p>Reto de análisis de datos con información de SUNASS.</p></li>
+    <li><span class="res">Participante</span><div><h4>Concurso de Vibe Coding 2026</h4><span class="when">Desarrollo con agentes</span></div><p></p></li>
+  </ul>
+</article>
+
+<!-- ÍNDICE -->
+<article class="pv" data-route="indice" data-crumb="Índice completo">
+  <header class="pv-h"><h2>Índice completo</h2><p class="status">Todos los proyectos, públicos y privados</p></header>
+  <table class="index">
+    <thead><tr><th>N.º</th><th>Proyecto</th><th>Qué es</th><th>Tecnologías</th><th>Código</th></tr></thead>
+    <tbody>
+      <tr class="group"><td colspan="5">Producto, arquitectura y backend</td></tr>
+      <tr><td>01</td><td class="name"><b>UKlass</b><span>Android</span></td><td>Super app que integra el aula virtual y la intranet de la UNA Puno y la UNAJ. <a class="lk" href="#uklass">Detalle</a></td><td><ul data-icons="kotlin,jetpackcompose,firebase,sqlite"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/uklass-android" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
+      <tr><td>02</td><td class="name"><b>SSHorus</b><span>Escritorio</span></td><td>Cliente SSH/SFTP con motor en Rust, tmux, transferencias reanudables y MCP. <a class="lk" href="#sshorus">Detalle</a></td><td><ul data-icons="rust,tauri,react,typescript"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/SSHorus" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
+      <tr><td>03</td><td class="name"><b>Aula Virtual+</b><span>Web · IA</span></td><td>Aula virtual con asistente RAG multi-tenant. <a class="lk" href="#aula-virtual">Detalle</a></td><td><ul data-icons="nodedotjs,react,mysql,langchain,qdrant"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/aula-virtual-plus" target="_blank" rel="noopener">Docs ↗</a></td></tr>
+      <tr><td>04</td><td class="name"><b>Central Auth U + Chat U</b><span>Backend</span></td><td>Inicio de sesión único para estudiantes de la UNA Puno que emite sus propios JWT (RS256, con refresh) y un chat anónimo para estudiantes verificados sobre WebSocket.</td><td><ul data-icons="bun,hono,postgresql,drizzle,redis"></ul></td><td class="code"><span class="priv">Código privado</span></td></tr>
+      <tr><td>05</td><td class="name"><b>carwash-go</b><span>Cliente real</span></td><td>Reservas de lavado de autos con panel de gestión y CRM.</td><td><ul data-icons="nextdotjs,supabase,typescript"></ul></td><td class="code"><span class="priv">Código privado</span></td></tr>
+      <tr><td>06</td><td class="name"><b>AlquilaYA!</b><span>2.º puesto</span></td><td>Marketplace de alquileres para estudiantes migrantes en Puno, con roles, reseñas y favoritos.</td><td><ul data-icons="php,mysql"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/AlquilaYA-" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
+      <tr><td>07</td><td class="name"><b>Foro Hub</b><span>Alura · ONE</span></td><td>API REST de un foro con Spring Boot, JWT y Swagger.</td><td><ul data-icons="springboot,openjdk"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/Challenge_foro_hud" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
+      <tr class="group"><td colspan="5">IA, agentes y herramientas para desarrolladores</td></tr>
+      <tr><td>08</td><td class="name"><b>PathGlow</b><span>Skill de Claude Code</span></td><td>Grafo del proyecto con el recorrido animado de cada petición. <a class="lk" href="#skills">Detalle</a></td><td><ul data-icons="python,javascript,claude"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/PathGlow" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
+      <tr><td>09</td><td class="name"><b>copysse</b><span>CLI + escritorio</span></td><td>Migra sesiones y cuentas de agentes de código entre equipos. <a class="lk" href="#copysse">Detalle</a></td><td><ul data-icons="go,wails"></ul></td><td class="code"><span class="priv">Código privado</span></td></tr>
+      <tr><td>10</td><td class="name"><b>Trayecto</b><span>Escritorio</span></td><td>Memoria profesional compartida entre varias IA. <a class="lk" href="#trayecto">Detalle</a></td><td><ul data-icons="electron,typescript,mongodb"></ul></td><td class="code"><span class="priv">Código privado</span></td></tr>
+      <tr><td>11</td><td class="name"><b>vitae</b><span>Web</span></td><td>Asistente de perfil, CV y postulaciones: la IA propone y el usuario confirma. <a class="lk" href="assets/demos/vitae-arquitectura.html" target="_blank" rel="noopener">Diagrama ↗</a></td><td><ul data-icons="fastify,postgresql,drizzle,react,latex"></ul></td><td class="code"><span class="priv">Código privado</span></td></tr>
+      <tr><td>12</td><td class="name"><b>Subtítulos en vivo</b><span>Huawei Seeds</span></td><td>Transcripción en GPU con Whisper y traducción local EN→ES para seguir las clases en inglés.</td><td><ul data-icons="python,pytorch"></ul></td><td class="code"><span class="priv">Uso personal</span></td></tr>
+      <tr><td>13</td><td class="name"><b>ram-guard</b><span>Linux</span></td><td>Servicio de usuario de systemd que cierra pestañas y apps prescindibles cuando la RAM pasa del 90 %.</td><td><ul data-icons="python,linux"></ul></td><td class="code"><span class="priv">Uso personal</span></td></tr>
+      <tr class="group"><td colspan="5">Visión por computadora, datos y ciencia</td></tr>
+      <tr><td>14</td><td class="name"><b>ASL Translator</b><span>Android + Python</span></td><td>Alfabeto ASL en tiempo real con MediaPipe y una red propia. <a class="lk" href="#demo-asl">Demo</a></td><td><ul data-icons="kotlin,mediapipe,tensorflow,keras"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/ASL-translator-android" target="_blank" rel="noopener">Android ↗</a><br><a class="lk" href="https://github.com/LeoMael/ASL-translator-Free" target="_blank" rel="noopener">Python ↗</a></td></tr>
+      <tr><td>15</td><td class="name"><b>Control por gestos</b><span>Visión</span></td><td>Mueve el mouse y cambia de ventana con gestos de la mano frente a la webcam.</td><td><ul data-icons="python,opencv,mediapipe"></ul></td><td class="code"><span class="priv">Uso personal</span></td></tr>
+      <tr><td>16</td><td class="name"><b>Downscaling climático</b><span>Kaggle</span></td><td>GFS ~27 km → WRF 3 km en la Cordillera Blanca y alerta de heladas. <a class="lk" href="#downscaling">Detalle</a></td><td><ul data-icons="python,pytorch,jupyter"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/Hackathon-IA-PUCP-2026" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
+      <tr><td>17</td><td class="name"><b>Simuladores de ingeniería química</b><span>Web</span></td><td>Evaporador multicomponente, evaporador ternario y destilación flash multicomponente.</td><td><ul data-icons="javascript"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/Simulador-Evaporador-Multicomponente" target="_blank" rel="noopener">Multicomp. ↗</a><br><a class="lk" href="https://github.com/LeoMael/Simulador-Evaporador-ternario" target="_blank" rel="noopener">Ternario ↗</a></td></tr>
+      <tr><td>18</td><td class="name"><b>Simuladores de Sistemas Operativos</b><span>Curso</span></td><td>Planificación de procesos, memoria, gestión de disco y una consola de Linux simulada.</td><td><ul data-icons="python"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/Sistemas-Operativos-Simuladores" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
+      <tr><td>19</td><td class="name"><b>Integración numérica</b><span>Win32</span></td><td>Triángulos, trapecios, Simpson y Montecarlo, graficados con la API de Windows.</td><td><ul data-icons="cplusplus"></ul></td><td class="code"><a class="lk" href="https://github.com/LeoMael/IntegralesGrafic" target="_blank" rel="noopener">GitHub ↗</a></td></tr>
+      <tr><td>20</td><td class="name"><b>IoT con ESP32 y Arduino</b><span>Embebidos</span></td><td>Servidor web y API REST en el microcontrolador, MQTT, tareas con hilos y reconocimiento facial.</td><td><ul data-icons="arduino,espressif"></ul></td><td class="code"><span class="priv">Uso personal</span></td></tr>
+    </tbody>
+  </table>
+</article>
+
+<!-- FORMACIÓN -->
+<article class="pv" data-route="formacion" data-crumb="Formación y stack">
+  <header class="pv-h"><h2>Formación y stack</h2><p class="status">Universidad pública, en Puno</p></header>
+  <div class="cols">
+    <div class="c-5">
+      <ul class="certs">
+        <li><b>Ingeniería de Sistemas</b><span>Universidad Nacional del Altiplano, Puno · 2022–2026 · décimo superior · becario Pronabec (Beca Permanencia)</span></li>
+        <li><b>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</b><span>Oracle · vigente 08/2025–08/2027</span></li>
+        <li><b>AWS Architect 1</b><span>Programa de Iniciación Tecnológica (PIT 2026) · OTI, Universidad Nacional de Ingeniería</span></li>
+        <li><b>Oracle Next Education ONE G8, Back End</b><span>Alura Latam · 2025</span></li>
+        <li><b>Inglés B2</b><span>Centro Cultural Peruano Norteamericano (CCPNA)</span></li>
+      </ul>
+    </div>
+    <div class="c-7">
+      <dl class="stack">
+        <div><dt>Backend</dt><dd><ul data-tech="openjdk,springboot,dotnet,nodedotjs,laravel,rust,go"></ul></dd></div>
+        <div><dt>Datos</dt><dd><ul data-tech="postgresql,mysql,supabase,qdrant,mongodb,redis,sqlite"></ul></dd></div>
+        <div><dt>IA</dt><dd><ul data-tech="langchain,pytorch,tensorflow,keras,mediapipe,opencv,RAG,agentes,Whisper"></ul></dd></div>
+        <div><dt>Móvil y front</dt><dd><ul data-tech="kotlin,jetpackcompose,react,nextdotjs,tauri,typescript"></ul></dd></div>
+        <div><dt>Cloud y ops</dt><dd><ul data-tech="OCI,AWS,firebase,linux,docker,podman,githubactions"></ul></dd></div>
+        <div><dt>Arquitectura</dt><dd><ul data-tech="Clean / hexagonal,MVVM,CQRS,micronúcleo,MCP"></ul></dd></div>
+      </dl>
+    </div>
+  </div>
+</article>
+
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

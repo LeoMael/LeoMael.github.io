@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Notas internas con datos privados: no publicar
+CLAUDE.md
