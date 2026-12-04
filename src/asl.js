@@ -82,8 +82,10 @@ export async function startASL(root) {
   root.classList.add('live');
   status.textContent = 'En vivo · todo se procesa en este navegador';
 
-  let typed = '', buf = [], lastCommitted = '', lastTs = -1, frames = 0, fpsT = performance.now();
-  const stop = () => { stream.getTracks().forEach(t => t.stop()); root.classList.remove('live'); status.textContent = 'Cámara apagada.'; running = false; };
+  let typed = '', buf = [], lastCommitted = '', lastTs = -1, frames = 0, fpsT = performance.now(), lastPred = null;
+  const emit = (type, detail) => root.dispatchEvent(new CustomEvent(type, { detail }));
+  const pred = (label) => { if (label !== lastPred) { lastPred = label; emit('asl:pred', { label }); } };
+  const stop = () => { stream.getTracks().forEach(t => t.stop()); root.classList.remove('live'); status.textContent = 'Cámara apagada.'; running = false; pred(null); emit('asl:stop'); };
   $('[data-asl=stop]').onclick = stop;
   $('[data-asl=clear]').onclick = () => { typed = ''; text.textContent = '▍'; };
   let running = true;
@@ -110,11 +112,13 @@ export async function startASL(root) {
         conf.dataset.v = (c * 100).toFixed(0) + ' %';
         top3.innerHTML = order.slice(0, 3).map(i => `<li><span>${net.labels[i]}</span><span>${(p[i] * 100).toFixed(1)}</span></li>`).join('');
         // Como en la app: la seña debe mantenerse estable (~15 cuadros, 80 % de acuerdo) para escribirse
+        pred(c > 0.75 ? best : null);
         if (c > 0.75) buf.push(best); else buf.push('-');
         if (buf.length > 15) buf.shift();
         const agree = buf.filter(x => x === best).length / buf.length;
         if (buf.length >= 15 && agree > 0.8 && best !== lastCommitted) {
           lastCommitted = best;
+          emit('asl:commit', { label: best });
           if (best === 'SPACE') typed += ' ';
           else if (best === 'DELETE') typed = typed.slice(0, -1);
           else typed += best;
@@ -122,7 +126,7 @@ export async function startASL(root) {
         }
       } else {
         letter.textContent = '·'; conf.style.setProperty('--v', 0); conf.dataset.v = '—'; top3.innerHTML = '';
-        buf = []; lastCommitted = '';
+        buf = []; lastCommitted = ''; pred(null);
       }
       frames++;
       const now = performance.now();

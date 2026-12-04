@@ -474,15 +474,26 @@ aws-architecture-diagram/
       <video playsinline muted></video>
       <canvas></canvas>
       <div class="asl-idle">
-        <p>Activa la cámara y muestra una letra con la mano (prueba A, B, L, V o Y). Mantenla quieta un momento para escribirla. Ningún cuadro sale de tu equipo.</p>
+        <p>Activa la cámara y muestra una letra con la mano. Usa la referencia: pasa el cursor o toca una letra para verla grande. Mantén la seña quieta un momento para escribirla. Ningún cuadro sale de tu equipo.</p>
         <button class="btn" type="button" data-asl="start">Activar cámara</button>
+      </div>
+      <div class="asl-preview" data-asl="preview" hidden>
+        <div class="asl-preview-h"><b data-asl="pv-letter"></b><span data-asl="pv-note"></span></div>
+        <div data-asl="pv-hand"></div>
       </div>
     </div>
     <div class="asl-side">
-      <div><div class="lbl">Letra</div><div class="asl-letter" data-asl="letter">·</div></div>
-      <div><div class="lbl">Confianza</div><div class="asl-conf" data-asl="conf" data-v="—"></div><ul class="asl-top" data-asl="top"></ul></div>
-      <div><div class="lbl">Texto</div><div class="asl-text" data-asl="text">▍</div></div>
-      <div class="asl-ctl"><button type="button" data-asl="clear">Borrar texto</button><button type="button" data-asl="stop">Apagar cámara</button></div>
+      <div class="asl-now">
+        <div><div class="lbl">Letra</div><div class="asl-letter" data-asl="letter">·</div></div>
+        <div><div class="lbl">Confianza</div><div class="asl-conf" data-asl="conf" data-v="—"></div><ul class="asl-top" data-asl="top"></ul></div>
+      </div>
+      <div class="asl-refwrap">
+        <div class="lbl">Referencia <span>· generada de mi propio dataset</span></div>
+        <div class="asl-ref" data-asl="ref" role="list"></div>
+        <p class="asl-note"><b>J</b> y <b>Z</b> llevan movimiento en ASL; aquí el modelo reconoce una sola pose de cada una.</p>
+      </div>
+      <div><div class="lbl">Texto <span data-asl="score"></span></div><div class="asl-text" data-asl="text">▍</div></div>
+      <div class="asl-ctl"><button type="button" data-asl="practice" aria-pressed="false">Practicar</button><button type="button" data-asl="clear">Borrar texto</button><button type="button" data-asl="stop">Apagar cámara</button></div>
     </div>
     <div class="asl-status"><span data-asl="status">La demo descarga ~23 MB (MediaPipe + modelo) solo si la activas.</span><span data-asl="fps"></span></div>
   </div>

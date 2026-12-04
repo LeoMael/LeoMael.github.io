@@ -9,6 +9,7 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import './style.css';
 import { ICONS } from './icons.js';
 import { renderDiagram, DIAGRAMS } from './diagrams.js';
+import { handSVG } from './asl-ref.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -162,6 +163,78 @@ aslBtn.addEventListener('click', async () => {
   }
   aslBtn.disabled = false;
 });
+
+// ---------- Referencia de señas (de mi propio dataset) y modo práctica ----------
+{
+  const NAMES = { SPACE: 'Espacio', DELETE: 'Borrar' };
+  const SHORT = { SPACE: '␣', DELETE: '⌫' };
+  const MOTION = new Set(['J', 'Z']);
+  const order = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'SPACE', 'DELETE'];
+  const refBox = $('[data-asl=ref]', asl);
+  const pv = $('[data-asl=preview]', asl);
+  const pvLetter = $('[data-asl=pv-letter]', asl), pvNote = $('[data-asl=pv-note]', asl), pvHand = $('[data-asl=pv-hand]', asl);
+  const score = $('[data-asl=score]', asl);
+  const btnPractice = $('[data-asl=practice]', asl);
+  let pinned = null, hovering = null, target = null, hits = 0, tries = 0;
+
+  refBox.innerHTML = order.map(l => `<button type="button" class="ref-cell${MOTION.has(l) ? ' motion' : ''}" data-l="${l}" role="listitem" aria-label="Seña ${NAMES[l] || l}">${handSVG(l)}<b>${SHORT[l] || l}</b>${MOTION.has(l) ? '<i>mov.</i>' : ''}</button>`).join('');
+  const cells = Object.fromEntries($$('.ref-cell', refBox).map(c => [c.dataset.l, c]));
+
+  function show(l, note) {
+    if (!l) { pv.hidden = true; return; }
+    pv.hidden = false;
+    pvLetter.textContent = NAMES[l] || l;
+    pvNote.textContent = note || (MOTION.has(l) ? 'en ASL lleva movimiento; aquí cuenta la pose' : 'vista en espejo, como en la cámara');
+    pvHand.innerHTML = handSVG(l, 'big');
+  }
+  const refresh = () => show(hovering || pinned, hovering ? null : target ? `Hazla tú · ${hits} de ${tries}` : null);
+
+  refBox.addEventListener('pointerover', e => { const c = e.target.closest('.ref-cell'); if (c && e.pointerType === 'mouse') { hovering = c.dataset.l; refresh(); } });
+  refBox.addEventListener('pointerleave', () => { hovering = null; refresh(); });
+  refBox.addEventListener('focusin', e => { const c = e.target.closest('.ref-cell'); if (c) { hovering = c.dataset.l; refresh(); } });
+  refBox.addEventListener('focusout', () => { hovering = null; refresh(); });
+  refBox.addEventListener('click', e => {
+    const c = e.target.closest('.ref-cell'); if (!c || target) return;
+    pinned = pinned === c.dataset.l ? null : c.dataset.l;
+    $$('.ref-cell', refBox).forEach(x => x.classList.toggle('pinned', x.dataset.l === pinned));
+    refresh();
+  });
+
+  // Lo que el modelo detecta en vivo se resalta en la grilla
+  let live = null;
+  asl.addEventListener('asl:pred', e => {
+    if (live) cells[live]?.classList.remove('live');
+    live = e.detail.label; if (live) cells[live]?.classList.add('live');
+  });
+
+  // Modo práctica: pide una letra al azar y marca cuando la escribes bien
+  const letters = [...'ABCDEFGHIKLMNOPQRSTUVWXY'];
+  function next() {
+    let l; do { l = letters[(Math.random() * letters.length) | 0]; } while (l === target);
+    $$('.ref-cell', refBox).forEach(x => x.classList.remove('target', 'pinned'));
+    target = l; pinned = l; tries++;
+    cells[l].classList.add('target');
+    score.textContent = `· práctica ${hits}/${tries - 1}`;
+    refresh();
+  }
+  function practice(on) {
+    btnPractice.setAttribute('aria-pressed', on);
+    btnPractice.textContent = on ? 'Terminar práctica' : 'Practicar';
+    asl.classList.toggle('practicing', on);
+    if (on) { hits = 0; tries = 0; target = null; next(); }
+    else { $$('.ref-cell', refBox).forEach(x => x.classList.remove('target', 'pinned', 'ok')); target = null; pinned = null; score.textContent = ''; refresh(); }
+  }
+  btnPractice.addEventListener('click', () => practice(!target));
+  asl.addEventListener('asl:commit', e => {
+    if (!target || e.detail.label !== target) return;
+    hits++;
+    const c = cells[target]; c.classList.add('ok');
+    score.textContent = `· práctica ${hits}/${tries}`;
+    show(target, 'Bien');
+    setTimeout(() => { c.classList.remove('ok'); if (target) next(); }, 900);
+  });
+  asl.addEventListener('asl:stop', () => { if (target) practice(false); });
+}
 
 // ---------- Barra superior ----------
 addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 30), { passive: true });
